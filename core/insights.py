@@ -106,7 +106,7 @@ def trend_story(kind: str, place: str, stats: dict, lang: str = "en", monthly: d
         amount = f"{abs(total):.1f}{u}"
         if level in ("strong", "moderate"):
             if ar:
-                headline = f"{'ارتفعت' if up else 'انخفضت'} درجة الحرارة في {place} بحوالي {amount} بين {y0} و{y1}."
+                headline = f"{'ارتفعت' if up else 'انخفضت'} درجة الحرارة في {place} بحوالي {amount} من {y0} إلى {y1}."
             else:
                 headline = f"Temperature in {place} has {'risen' if up else 'fallen'} by about {amount} between {y0} and {y1}."
         elif level == "inconclusive":
@@ -116,7 +116,7 @@ def trend_story(kind: str, place: str, stats: dict, lang: str = "en", monthly: d
                 headline = f"There are hints that temperature in {place} is {'rising' if up else 'falling'} (about {amount}), but the evidence is inconclusive."
         else:
             if ar:
-                headline = f"لا يوجد اتجاه واضح في درجة الحرارة في {place} بين {y0} و{y1}."
+                headline = f"لا يوجد اتجاه واضح في درجة الحرارة في {place} من {y0} إلى {y1}."
             else:
                 headline = f"No clear temperature trend in {place} between {y0} and {y1}."
         rate = f"{slope * 10:+.2f}{u}"
@@ -128,7 +128,7 @@ def trend_story(kind: str, place: str, stats: dict, lang: str = "en", monthly: d
         mean = float(stats["mean_annual"])
         if level in ("strong", "moderate"):
             if ar:
-                headline = f"{'زادت' if up else 'قلّت'} الأمطار السنوية في {place} بحوالي {amount} بين {y0} و{y1}."
+                headline = f"{'زادت' if up else 'قلّت'} الأمطار السنوية في {place} بحوالي {amount} من {y0} إلى {y1}."
             else:
                 headline = f"Annual rainfall in {place} has {'increased' if up else 'decreased'} by about {amount} between {y0} and {y1}."
         elif level == "inconclusive":
@@ -138,7 +138,7 @@ def trend_story(kind: str, place: str, stats: dict, lang: str = "en", monthly: d
                 headline = f"There are hints that rainfall in {place} is {'increasing' if up else 'decreasing'} (about {amount}), but the evidence is inconclusive."
         else:
             if ar:
-                headline = f"لا يوجد اتجاه واضح في الأمطار في {place} بين {y0} و{y1}."
+                headline = f"لا يوجد اتجاه واضح في الأمطار في {place} من {y0} إلى {y1}."
             else:
                 headline = f"No clear rainfall trend in {place} between {y0} and {y1}."
         avg_line = (f"متوسط الأمطار السنوي: حوالي {mean:.0f} {u}." if ar
