@@ -96,7 +96,9 @@ h4::before, h5::before {{ content: ""; display: inline-block; width: .7rem; heig
 .stDownloadButton > button[kind="primary"] p::before {{ color: #E8B793; }}
 [data-baseweb="select"] > div, .stTextInput input, .stNumberInput input {{ background: var(--paper); border-color: var(--line); color: var(--ink); }}
 a {{ color: var(--lite); }}
-[data-testid="stCaptionContainer"], .stCaption {{ color: var(--muted); }}
+[data-testid="stCaptionContainer"], .stCaption {{ color: #B7CBD6; opacity: 1; }}
+[data-testid="stSliderThumbValue"], [data-testid="stSliderTickBarMin"], [data-testid="stSliderTickBarMax"] {{ color: var(--lite); }}
+.cs-hero .cs-tag {{ max-width: 46rem; text-wrap: balance; }}
 [data-testid="stExpander"] {{ background: var(--paper); border: 1px solid var(--line); border-radius: 8px; }}
 [data-testid="stAlert"] {{ border-radius: 12px; }}
 [data-testid="stDataFrame"] {{ border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }}

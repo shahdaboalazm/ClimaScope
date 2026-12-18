@@ -737,7 +737,8 @@ if st.session_state.raw_df is not None:
             if trend_res:
                 st.divider()
                 st.markdown(f"#### {t['trend_header']}")
-                st.success(trend_res["interpretation"])
+                _both = trend_res["linear_p"] < 0.05 and trend_res["mk_p"] < 0.05
+                (st.success if _both else st.info)(trend_res["interpretation"])
                 if trend_res["low_confidence"]:
                     st.warning(t["warn_trend_short"].format(years=trend_res["years_count"]))
                 if trend_res.get("station_adjusted"):

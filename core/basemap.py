@@ -90,10 +90,19 @@ def country_labels(lang: str, bounds=None, margin: float = 4.0) -> list[tuple[st
     return out
 
 
-def _label_html(text: str, color: str, italic: bool = False) -> str:
+def _label_html(text: str, color: str, italic: bool = False, small: bool = False) -> str:
     style = (f"color:{color};font:{'italic ' if italic else ''}600 11px 'Cairo','Inter',sans-serif;white-space:nowrap;"
              "text-shadow:0 0 3px #071823,0 0 3px #071823;pointer-events:none;transform:translate(-50%,-50%);")
-    return f'<div style="{style}">{text}</div>'
+    cls = ' class="cs-small"' if small else ""
+    return f'<div{cls} style="{style}">{text}</div>'
+
+
+_PREFIX_JS = """
+(function(){var m=MAPVAR; if(m.attributionControl){m.attributionControl.setPrefix('ClimaScope');}
+ function lab(){var z=m.getZoom();var c=m.getContainer();
+  c.classList.toggle('cs-lowzoom', z<7);}
+ m.on('zoomend',lab); lab();})();
+"""
 
 
 def add_vector_basemap(m, lang: str = "en", bounds=None) -> bool:
@@ -134,7 +143,9 @@ def add_vector_basemap(m, lang: str = "en", bounds=None) -> bool:
             (s, w), (n, e) = bounds
             if not (s - 4 <= lat <= n + 4 and w - 4 <= lon <= e + 4):
                 continue
-        folium.Marker([lat, lon], icon=folium.DivIcon(html=_label_html(ar if is_ar else en, WATER_LABEL, True),
+        folium.Marker([lat, lon], icon=folium.DivIcon(html=_label_html(ar if is_ar else en, WATER_LABEL, True, small=en.startswith(("Gulf", "Lake"))),
                                                       icon_size=(0, 0)), interactive=False).add_to(group)
     group.add_to(m)
+    m.get_root().header.add_child(folium.Element("<style>.cs-lowzoom .cs-small{display:none}</style>"))
+    m.get_root().script.add_child(folium.Element(_PREFIX_JS.replace("MAPVAR", m.get_name())))
     return True
