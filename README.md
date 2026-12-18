@@ -67,8 +67,6 @@ Tests: `python -m pip install -r requirements-dev.txt` then `python -m pytest -q
 
 Designed and developed by **Shahd Aboalftoh Aboalazm**. © 2026 Shahd Aboalftoh Aboalazm.
 
-Thanks to Eng. **[Instructor name]** for the teaching and guidance throughout **[Course name]**.
-
 Data and sources:
 
 - **NASA POWER**: the data was obtained from the NASA Langley Research Center (LaRC) Prediction of Worldwide Energy
